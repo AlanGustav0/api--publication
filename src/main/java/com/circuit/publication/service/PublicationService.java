@@ -4,6 +4,7 @@ import com.circuit.publication.client.CommentClient;
 import com.circuit.publication.domain.Publication;
 import com.circuit.publication.mapper.PublicationMapper;
 import com.circuit.publication.repository.PublicationRepository;
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -30,8 +31,10 @@ public class PublicationService {
         return publications.stream().map(publicationMapper::toPublication).toList();
     }
 
+    @CircuitBreaker(name = "comments")
     public Publication findById(String id){
-        var publication = publicationRepository.findById(id).map(publicationMapper::toPublication)
+        var publication = publicationRepository.findById(id)
+                .map(publicationMapper::toPublication)
                 .orElseThrow(RuntimeException::new);
 
         var comments = commentClient.getComments(id);

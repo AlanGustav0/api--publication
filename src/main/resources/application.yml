@@ -8,6 +8,21 @@ spring:
       password: example
       database: circuit-breaker
 
+
 client:
+  config:
+    default: # Or your specific client name
+      connectTimeout: 5000
+      readTimeout: 5000
   comment:
     url: http://localhost:8082
+
+resilience4j.circuitbreaker:
+  instances:
+    comments:
+      slidingWindowSize: 8
+      #minimumNumberOfCalls: 4
+      #permittedNumberOfCallsInHalfState: 2
+      #waitDurationInOpenState: 10000
+      slowCallRateThreshold: 50
+      slowCallDurationThreshold: 2000
