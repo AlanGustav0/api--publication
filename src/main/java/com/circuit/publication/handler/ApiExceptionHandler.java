@@ -21,7 +21,7 @@ public class ApiExceptionHandler {
                 .path(httpServletRequest.getRequestURI())
                 .build();
 
-        //log.error("[ERROR] paylod={}",error,exception);
+        log.error("[ERROR] paylod={}",error,exception);
         return ResponseEntity.internalServerError().body(error);
 
     }

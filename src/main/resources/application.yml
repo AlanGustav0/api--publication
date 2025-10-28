@@ -21,8 +21,8 @@ resilience4j.circuitbreaker:
   instances:
     comments:
       slidingWindowSize: 8
-      #minimumNumberOfCalls: 4
+      minimumNumberOfCalls: 4
       #permittedNumberOfCallsInHalfState: 2
       #waitDurationInOpenState: 10000
-      slowCallRateThreshold: 50
-      slowCallDurationThreshold: 2000
+      #slowCallRateThreshold: 50
+      #slowCallDurationThreshold: 2000

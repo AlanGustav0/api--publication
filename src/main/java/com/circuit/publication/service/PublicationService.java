@@ -2,14 +2,17 @@ package com.circuit.publication.service;
 
 import com.circuit.publication.client.CommentClient;
 import com.circuit.publication.domain.Publication;
+import com.circuit.publication.execeptions.FallbackException;
 import com.circuit.publication.mapper.PublicationMapper;
 import com.circuit.publication.repository.PublicationRepository;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Slf4j
 @Service
 public class PublicationService {
 
@@ -17,7 +20,7 @@ public class PublicationService {
     private PublicationRepository publicationRepository;
 
     @Autowired
-    private CommentClient commentClient;
+    private CommentService commentService;
 
     @Autowired
     private PublicationMapper publicationMapper;
@@ -31,16 +34,18 @@ public class PublicationService {
         return publications.stream().map(publicationMapper::toPublication).toList();
     }
 
-    @CircuitBreaker(name = "comments")
+
     public Publication findById(String id){
         var publication = publicationRepository.findById(id)
                 .map(publicationMapper::toPublication)
                 .orElseThrow(RuntimeException::new);
 
-        var comments = commentClient.getComments(id);
+        var comments = commentService.getComments(id);
 
         publication.setComments(comments);
 
         return publication;
     }
+
+
 }
